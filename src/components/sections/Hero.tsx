@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 
@@ -81,9 +82,9 @@ export default function Hero() {
       />
 
       <Container className="relative flex flex-1 flex-col pt-10 sm:pt-12">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
           {/* Editorial copy */}
-          <div className="min-w-0 lg:col-span-7 lg:pr-8">
+          <div className="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-center lg:pr-8">
             <motion.p
               {...rise(0.05)}
               className="flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-accent-400"
@@ -155,45 +156,63 @@ export default function Hero() {
                 />
               </a>
             </motion.div>
-
-            {/* Profiles + resume, kept as text links rather than badges. */}
-            <motion.nav
-              {...rise(0.7)}
-              aria-label="Profiles"
-              className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-rule-dark pt-6"
-            >
-              {siteConfig.socials.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/link inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-300 transition-colors duration-300 hover:text-accent-400"
-                >
-                  <SocialIcon id={social.id} className="h-4 w-4" />
-                  {social.label}
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 opacity-60 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-
-              <a
-                href={siteConfig.resume.href}
-                download={siteConfig.resume.fileName}
-                className="group/link inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-300 transition-colors duration-300 hover:text-accent-400"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                {siteConfig.resume.label}
-              </a>
-            </motion.nav>
           </div>
 
-          {/* Terminal — stacks below the copy on mobile. */}
-          <div className="min-w-0 lg:col-span-5">
+          {/* Right-hand vertical composition: portrait over the terminal.
+              On mobile it falls between the CTAs and the profile links. */}
+          <div className="flex min-w-0 flex-col items-center gap-5 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:gap-6 lg:self-center">
+            <motion.div
+              {...rise(0.45)}
+              className="hero-portrait relative aspect-square w-[11rem] shrink-0 overflow-hidden rounded-full border border-accent-500/50 bg-ink-800/40 shadow-[0_0_0_5px_rgba(146,189,0,0.07),0_30px_60px_-34px_rgba(0,0,0,0.95)] transition-[border-color,box-shadow] duration-500 hover:border-accent-400 hover:shadow-[0_0_0_6px_rgba(189,228,78,0.14),0_34px_70px_-34px_rgba(0,0,0,0.95)] sm:w-[13rem] lg:w-[clamp(12rem,15vw,15rem)]"
+            >
+              <Image
+                src="/images/profile/Myself.jpeg"
+                alt="Pratham Sinha in a suit outside the MIT World Peace University campus gate"
+                fill
+                preload
+                /* The circle is only 176–240px, but the frame zooms ~3.4× onto
+                   the face — the browser must fetch the full-resolution
+                   source rather than a thumbnail of the same file. */
+                sizes="(min-width: 1024px) 823px, (min-width: 640px) 713px, 603px"
+                className="object-cover object-center"
+              />
+            </motion.div>
+
             <HeroTerminal />
           </div>
+
+          {/* Profiles + resume, kept as text links rather than badges. */}
+          <motion.nav
+            {...rise(0.7)}
+            aria-label="Profiles"
+            className="flex min-w-0 flex-wrap items-center gap-x-7 gap-y-4 border-t border-rule-dark pt-6 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:mt-8 lg:self-center"
+          >
+            {siteConfig.socials.map((social) => (
+              <a
+                key={social.id}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/link inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-300 transition-colors duration-300 hover:text-accent-400"
+              >
+                <SocialIcon id={social.id} className="h-4 w-4" />
+                {social.label}
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 opacity-60 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover/link:-translate-y-0.5 motion-safe:group-hover/link:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+
+            <a
+              href={siteConfig.resume.href}
+              download={siteConfig.resume.fileName}
+              className="group/link inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-300 transition-colors duration-300 hover:text-accent-400"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {siteConfig.resume.label}
+            </a>
+          </motion.nav>
         </div>
 
         {/* Hero footer strip — anchored to the fold edge. */}
