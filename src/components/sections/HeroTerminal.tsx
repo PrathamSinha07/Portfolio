@@ -28,7 +28,8 @@ const TRANSCRIPT: Line[] = [
 /**
  * Subtle animated visual for the hero: a quiet terminal transcript set on a
  * charcoal plate, so the light editorial page keeps one point of contrast.
- * Lines arrive in sequence and end on a blinking caret.
+ * Lines arrive in sequence and end on a blinking caret. The panel sits under
+ * the portrait, so its padding is deliberately tight.
  */
 export default function HeroTerminal() {
   const reduceMotion = useReducedMotion();
@@ -42,20 +43,20 @@ export default function HeroTerminal() {
         delay: reduceMotion ? 0 : 0.35,
         ease: EASE,
       }}
-      className="relative w-full"
+      className="relative w-full max-w-[28rem]"
     >
       {/* Restrained glow so the plate does not read as a flat block. */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 bg-[radial-gradient(60%_60%_at_50%_40%,rgba(146,189,0,0.16),transparent_70%)]"
+        className="pointer-events-none absolute -inset-5 -z-10 bg-[radial-gradient(60%_60%_at_50%_40%,rgba(146,189,0,0.16),transparent_70%)]"
       />
 
       {/* Inset plate on the dark hero: lifts a hair on hover, with a lime
           border glow — no tilt, no drama. */}
       <div className="relative overflow-hidden border border-white/10 bg-ink-950 shadow-[0_40px_80px_-56px_rgba(0,0,0,0.85)] transition-[transform,border-color,box-shadow] duration-300 hover:border-accent-400/40 hover:shadow-[0_48px_90px_-52px_rgba(0,0,0,0.95)] motion-safe:hover:-translate-y-1">
         {/* Window chrome */}
-        <div className="flex items-center justify-between border-b border-rule-dark px-4 py-3">
-          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.24em] text-ink-300">
+        <div className="flex items-center justify-between border-b border-rule-dark px-3.5 py-2.5">
+          <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-200">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-400" aria-hidden="true" />
             pratham@portfolio — zsh
           </span>
@@ -66,11 +67,11 @@ export default function HeroTerminal() {
           </span>
         </div>
 
-        <div className="px-4 py-5 sm:px-6 sm:py-7">
+        <div className="px-4 py-4 sm:px-5 sm:py-5">
           <p
             role="img"
             aria-label="Terminal transcript: whoami, stack list, and an open-to-opportunities status."
-            className="space-y-3 font-mono text-[12.5px] leading-relaxed sm:text-[13.5px]"
+            className="space-y-2 font-mono text-[12.5px] leading-[1.7] sm:text-[13px]"
           >
             {TRANSCRIPT.map((line, index) => (
               <motion.span
@@ -93,7 +94,7 @@ export default function HeroTerminal() {
                   </>
                 ) : (
                   <span
-                    className={`block pl-4 ${line.accent ? "text-accent-400" : "text-ink-300"}`}
+                    className={`block pl-4 ${line.accent ? "text-accent-400" : "text-ink-200"}`}
                   >
                     {line.text}
                   </span>
@@ -115,11 +116,6 @@ export default function HeroTerminal() {
           </p>
         </div>
       </div>
-
-      <figcaption className="mt-3 flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-300">
-        <span>Terminal</span>
-        <span>Available for work</span>
-      </figcaption>
     </motion.figure>
   );
 }
